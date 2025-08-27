@@ -1,8 +1,5 @@
-def digito_verificador():
-    # Solicitar el RUT al usuario
-    print('Ingresar rut')
-    rut = int(input())
-    
+def calcular_dv_rut(rut):
+    """Calcula el dígito verificador de un RUT"""
     aux = rut
     i = 2
     suma = 0
@@ -31,6 +28,30 @@ def digito_verificador():
     else:
         print(f"{rut} - {dv}")
 
-# Ejecutar la función
+def main():
+    while True:
+        try:
+            # Solicitar el RUT al usuario
+            print('Ingresar rut')
+            rut = int(input())
+            
+            # Calcular el dígito verificador
+            calcular_dv_rut(rut)
+            
+            # Preguntar si desea continuar
+            print("\n¿Desea consultar otro RUT? (s/n): ", end="")
+            respuesta = input().lower()
+            
+            if respuesta != 's' and respuesta != 'si':
+                print("¡Hasta luego!")
+                break
+                
+        except ValueError:
+            print("Error: Ingrese solo números")
+        except KeyboardInterrupt:
+            print("\n¡Hasta luego!")
+            break
+
+# Ejecutar el programa
 if __name__ == "__main__":
-    digito_verificador()
+    main()

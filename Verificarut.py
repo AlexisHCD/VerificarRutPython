@@ -32,7 +32,7 @@ def main():
     while True:
         try:
             # Solicitar el RUT al usuario
-            print('Ingresar rut')
+            print('Ingresar rut sin puntos ni guion')
             rut = int(input())
             
             # Calcular el dígito verificador
